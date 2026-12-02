@@ -19,6 +19,9 @@ class TimbrLLM(BaseLLM):
         auth_info = dataiku.api_client().get_auth_info()
         user_login = auth_info.get("authIdentifier")
         
+        context = query.get("context", {})
+        conversation_id = context.get("conversationId")
+        
         #logger.info("settings keys: %s", list(settings.keys()))
         #logger.info("user: %s", user_login)
         
@@ -41,7 +44,7 @@ class TimbrLLM(BaseLLM):
                     "Authorization": "Bearer " + api_key,
                     "x-api-impersonate-user": user_login
                 },
-                json={"prompt": prompt},
+                json={"prompt": prompt, "conversation_id": conversation_id},
                 timeout=600,
             )
             response.raise_for_status()
