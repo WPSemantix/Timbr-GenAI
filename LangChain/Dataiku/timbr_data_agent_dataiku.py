@@ -14,6 +14,9 @@ class TimbrLLM(BaseLLM):
 
         logger.info("settings keys: %s", list(settings.keys()))
 
+        context = query.get("context", {})
+        conversation_id = context.get("conversationId")
+
         if not api_key:
             yield {
                 "chunk": {
@@ -32,7 +35,7 @@ class TimbrLLM(BaseLLM):
                     "agent": agent_name,
                     "x-api-key": api_key,
                 },
-                json={"prompt": prompt},
+                json={"prompt": prompt, "conversation_id": conversation_id},
                 timeout=600,
             )
             response.raise_for_status()
